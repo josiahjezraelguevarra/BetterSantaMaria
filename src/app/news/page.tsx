@@ -21,7 +21,7 @@ export default function NewsPage() {
       date: 'Nov 15, 2025',
       badge: 'Project',
       badgeClass: 'home-news-badge--success',
-      description: 'The renovated wing of the Solano Public Market is now open to vendors and the public. The new wing features improved ventilation, modern stalls, and better sanitation facilities.',
+      description: 'The renovated wing of the Santa Maria Public Market is now open to vendors and the public. The new wing features improved ventilation, modern stalls, and better sanitation facilities.',
     },
     {
       id: 3,
@@ -29,7 +29,7 @@ export default function NewsPage() {
       date: 'Nov 10, 2025',
       badge: 'Advisory',
       badgeClass: 'home-news-badge--warning',
-      description: 'Maintenance scheduled for Barangay Osmeña on Dec 1, 8:00 AM - 5:00 PM. Affected areas include the main road and surrounding residential areas. Please prepare accordingly.',
+      description: 'Maintenance scheduled for Barangay Poblacion on Dec 1, 8:00 AM - 5:00 PM. Affected areas include the main road and surrounding residential areas. Please prepare accordingly.',
     },
     {
       id: 4,
@@ -66,7 +66,7 @@ export default function NewsPage() {
           <div className="page-header-content">
             <span className="page-header-badge"><i className="bi bi-newspaper"></i> News</span>
             <h1>News & Announcements</h1>
-            <p className="page-header-desc">Stay updated with the latest news and announcements from the Municipality of Solano</p>
+            <p className="page-header-desc">Stay updated with the latest news and announcements from the Municipality of Santa Maria</p>
           </div>
         </div>
       </section>

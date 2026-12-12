@@ -7,7 +7,7 @@
 
 ### 1. Developer Team (Code Maintainers)
 
-- **Lead Maintainer:** Ramon Logan Jr. (ramonloganjr) - Responsible for merge requests and deployment.
+- **Lead Maintainer:** [Maintainer] - Responsible for merge requests and deployment.
 - **Frontend Dev:** [Name] - Responsible for UI/UX and Accessibility updates.
 
 ### 2. Data Custodians (Source of Truth)
@@ -29,13 +29,11 @@ The following hotlines must be verified monthly against official LGU records:
 
 | Service                 | Number         | Source                    |
 | ----------------------- | -------------- | ------------------------- |
-| Police (PNP)            | 0927 400 8033  | LGU Santa Maria Municipal Hall |
-| MSWDO                   | 0916 284 0885  | LGU Santa Maria Municipal Hall |
-| Fire (BFP)              | 0936 062 0305  | LGU Santa Maria Municipal Hall |
-| DILG                    | 0906 188 086   | LGU Santa Maria Municipal Hall |
-| MDRRMO                  | 0926 383 3744  | LGU Santa Maria Municipal Hall |
-| R2TMC                   | 0906 819 5569  | LGU Santa Maria Municipal Hall |
-| Municipal Hall Landline | (078) 805-3581 | Official records          |
+| Municipal Hall Trunkline| (044) 815-2122 | Official records          |
+| Police (PNP)            | (044) 815-2122 | LGU Santa Maria Municipal Hall |
+| Fire (BFP)              | (044) 815-1111 | LGU Santa Maria Municipal Hall |
+| MDRRMO                  | (044) 815-2222 | LGU Santa Maria Municipal Hall |
+| RMMMH Hospital          | (044) 815-2588 | LGU Santa Maria Municipal Hall |
 
 **Last Verified:** [DATE]
 

@@ -160,7 +160,7 @@ const translations: Record<string, Record<string, string>> = {
     'health-section-hospitals': 'Hospitals in Santa Maria',
     'health-section-mho': 'Municipal Health Office',
     'health-section-bhs': 'Barangay Health Stations',
-    'health-bhs-subtitle': '22 Barangay Health Stations/Centers serving all barangays of Santa Maria',
+    'health-bhs-subtitle': '24 Barangay Health Stations/Centers serving all barangays of Santa Maria',
     'health-mho-title': 'Santa Maria Municipal Health Office',
     'health-mho-desc':
       'The Municipal Health Office provides primary healthcare services including a lying-in facility and laboratory services. It serves as the main public health center for the municipality.',
@@ -170,40 +170,21 @@ const translations: Record<string, Record<string, string>> = {
     'health-service-prenatal': 'Prenatal Care',
     'health-service-family-planning': 'Family Planning',
     'health-service-tb-dots': 'TB-DOTS',
-    'health-pltciluis-a-tiam-medical-center': 'PLTCI-Luis A. Tiam Medical Center',
-    'health-a-tertiary-level-philhealthaccredited-private':
-      'A tertiary level, PhilHealth-accredited private hospital providing comprehensive medical services.',
-    'health-national-highway-santa-maria': 'National Highway, Santa Maria',
-    'health-medical-mission-group-hospital-health-services':
-      'Medical Mission Group Hospital & Health Services Cooperative',
-    'health-also-known-as-new-mmg-hospital-providing-quality':
-      'Also known as New MMG Hospital, providing quality healthcare services to the community.',
-    'health-bintawan-road-brgy-quezon': 'Bintawan Road, Brgy. Quezon',
-    'health-salubris-inc-salubris-medical-center': 'SALUBRIS, INC. (Salubris Medical Center)',
-    'health-private-medical-center-offering-various':
-      'Private medical center offering various healthcare and diagnostic services.',
-    'health-aggub-bhs': 'Aggub BHS',
-    'health-bagahabag-bhs': 'Bagahabag BHS',
-    'health-bangaan-bhs': 'Bangaan BHS',
-    'health-bangar-bhs': 'Bangar BHS',
-    'health-buenavista-bhs': 'Buenavista BHS',
-    'health-calaocan-bhs': 'Calaocan BHS',
-    'health-commando-bhs': 'Commando BHS',
-    'health-concepcion-bhs': 'Concepcion BHS',
-    'health-curifang-bhs': 'Curifang BHS',
-    'health-dadap-bhs': 'Dadap BHS',
-    'health-lactawan-bhs': 'Lactawan BHS',
-    'health-nangalisan-bhs': 'Nangalisan BHS',
-    'health-ocapon-bhs': 'Ocapon BHS',
-    'health-osmea-bhs': 'Osmeña BHS',
-    'health-paitan-bhs': 'Paitan BHS',
-    'health-pilar-bhs': 'Pilar BHS',
-    'health-poblacion-bhs': 'Poblacion BHS',
-    'health-quezon-bhs': 'Quezon BHS',
-    'health-quirino-bhs': 'Quirino BHS',
-    'health-roxas-bhs': 'Roxas BHS',
-    'health-tucal-bhs': 'Tucal BHS',
-    'health-uddiawan-bhs': 'Uddiawan BHS',
+    'health-rmmmh-name': 'Rogaciano M. Mercado Memorial Hospital',
+    'health-rmmmh-desc':
+      'Primary public district hospital providing 24/7 emergency care, inpatient services, and maternal health support.',
+    'health-mendoza-name': 'Mendoza General Hospital',
+    'health-mendoza-desc':
+      'Private hospital providing inpatient care, emergency services, and diagnostic consultations.',
+    'health-mateo-name': 'Mateo Diagnostic Hospital',
+    'health-mateo-desc':
+      'Private hospital offering medical consultations, laboratory diagnostics, and inpatient care.',
+    'health-cabuco-name': 'Dr. Cabuco Hospital',
+    'health-cabuco-desc':
+      'Private hospital serving residents with general medical, outpatient, and inpatient healthcare services.',
+    'health-saint-marys-name': "Saint Mary's Hospital",
+    'health-saint-marys-desc':
+      'Private medical facility offering general healthcare, diagnostic, and maternity services.',
     'health-hivcare-cta-eyebrow': 'Official DOH-Sourced Directory',
     'health-hivcare-cta-heading': 'Find HIV Treatment & Care Facilities Near You',
     'health-hivcare-cta-desc':
@@ -287,10 +268,10 @@ const translations: Record<string, Record<string, string>> = {
     'biz-closure-desc': 'Process business closure and clearance',
     'biz-cedula': 'Cedula (CTC)',
     'biz-cedula-desc': 'Community tax certificate for individuals and businesses',
-    'biz-online-badge': 'Online Services via Filipizen',
+    'biz-online-badge': 'Official Municipal Portal',
     'biz-online-title': 'Online Business Transactions',
     'biz-online-subtitle':
-      'Complete your business transactions online through the official Filipizen portal',
+      'Access business permit guidelines and online transaction portals via LGU Santa Maria',
     'biz-billing': 'Business Online Billing & Payment',
     'biz-billing-desc': 'View and pay your business tax bills online',
 
@@ -302,10 +283,10 @@ const translations: Record<string, Record<string, string>> = {
     'tax-property-desc': 'Annual tax on land and improvements',
     'tax-business': 'Business Tax',
     'tax-business-desc': 'Quarterly and annual business tax payments',
-    'tax-online-badge': 'Online Services via Filipizen',
+    'tax-online-badge': 'Official Municipal Portal',
     'tax-online-title': 'Online Tax Transactions',
     'tax-online-subtitle':
-      'Complete your tax payments online through the official Filipizen portal',
+      'Access real property and business tax assessment details via LGU Santa Maria',
 
     // Social Services Page
     'social-page-title': 'Social Services',
@@ -402,29 +383,6 @@ const translations: Record<string, Record<string, string>> = {
     'weather-mainly-clear': 'Mainly clear',
     'weather-location': 'Santa Maria, Bulacan',
 
-    // Homepage - History
-    'history-title': 'Brief History of Santa Maria',
-    'history-1760':
-      'The original name of the town was Bintauan, then a Gaddang settlement that is now a barangay of Villaverde.',
-    'history-1767':
-      'The town was formally founded by Father Alejandro Vidal, a Dominican priest who led a Spanish mission.',
-    'history-1768':
-      'Named Lungabang, from the Gaddang word for cave, lungab. Later changed to Lumabang by the Spaniards.',
-    'history-1851':
-      'Governor General Antonio Urbiztondo declared Lumabang a barrio of Bayombong for insufficient inhabitants and revenue.',
-    'history-1853':
-      'The first Ilocanos arrived, brought by Don Diego Lumicao, a former gobernadorcillo.',
-    'history-1889':
-      'Renamed Santa Maria in honor of Governor General Ramon Santa Maria y Llanderal. The town was redeveloped by Father Juan Villaverde with 14 parallel wide streets, each 20 meters wide, forming 100 square blocks.',
-    'history-1957':
-      "The barrios of Ibung and Bintawan were separated to form the town of Ibung, later renamed as Villaverde. Santa Maria's land area was reduced to 13,980 hectares.",
-    'history-once-largest-title': 'Once the Largest',
-    'history-once-largest-desc':
-      'Santa Maria was the largest municipality in the province until Caliat and Bintawan were separated to become Quezon and Villaverde respectively.',
-    'history-urban-planning-title': 'Urban Planning',
-    'history-urban-planning-desc':
-      'The 1889 redevelopment created a grid of 100 square blocks, each with an aggregate area of one hectare, with streets running north-south and east-west.',
-
     // Homepage - News
     'news-announcement': 'Announcement',
     'news-project': 'Project',
@@ -436,7 +394,7 @@ const translations: Record<string, Record<string, string>> = {
     'news-market-desc':
       'The renovated wing of the Santa Maria Public Market is now open to vendors and the public.',
     'news-power-title': 'Scheduled Power Interruption',
-    'news-power-desc': 'Maintenance scheduled for Barangay Osmeña on Dec 1, 8:00 AM - 5:00 PM.',
+    'news-power-desc': 'Maintenance scheduled for Barangay Poblacion on Dec 1, 8:00 AM - 5:00 PM.',
 
     // Homepage - Quiz CTA
     'quiz-title': 'Santa Maria Quiz',
@@ -640,7 +598,7 @@ const translations: Record<string, Record<string, string>> = {
     'health-section-mho': 'Opisina ng Kalusugan ng Munisipalidad',
     'health-section-bhs': 'Mga Barangay Health Station',
     'health-bhs-subtitle':
-      '22 Barangay Health Stations/Centers na naglilingkod sa lahat ng barangay ng Santa Maria',
+      '24 Barangay Health Stations/Centers na naglilingkod sa lahat ng barangay ng Santa Maria',
     'health-mho-title': 'Opisina ng Kalusugan ng Munisipalidad ng Santa Maria',
     'health-mho-desc':
       'Ang Municipal Health Office ay nagbibigay ng pangunahing serbisyo sa kalusugan kabilang ang lying-in facility at laboratory services. Ito ang pangunahing public health center ng munisipalidad.',
@@ -650,40 +608,21 @@ const translations: Record<string, Record<string, string>> = {
     'health-service-prenatal': 'Pangangalaga Bago Manganak',
     'health-service-family-planning': 'Pagpaplano ng Pamilya',
     'health-service-tb-dots': 'TB-DOTS',
-    'health-pltciluis-a-tiam-medical-center': 'PLTCI-Luis A. Tiam Medical Center',
-    'health-a-tertiary-level-philhealthaccredited-private':
-      'A tertiary level, PhilHealth-accredited pribadong hospital nagbibigay ng komprehensibong mga serbisyong medikal.',
-    'health-national-highway-santa-maria': 'Pambansa Highway, Santa Maria',
-    'health-medical-mission-group-hospital-health-services':
-      'Medical Mission Group Hospital & Health Mga serbisyo Cooperative',
-    'health-also-known-as-new-mmg-hospital-providing-quality':
-      'Also known as Bagong MMG Hospital, nagbibigay ng quality mga serbisyo sa kalusugan sa ang community.',
-    'health-bintawan-road-brgy-quezon': 'Bintawan Road, Brgy. Quezon',
-    'health-salubris-inc-salubris-medical-center': 'SALUBRIS, INC. (Salubris Medical Center)',
-    'health-private-medical-center-offering-various':
-      'Pribado medical center offering various healthcare and diagnostic mga serbisyo.',
-    'health-aggub-bhs': 'Aggub BHS',
-    'health-bagahabag-bhs': 'Bagahabag BHS',
-    'health-bangaan-bhs': 'Bangaan BHS',
-    'health-bangar-bhs': 'Bangar BHS',
-    'health-buenavista-bhs': 'Buenavista BHS',
-    'health-calaocan-bhs': 'Calaocan BHS',
-    'health-commando-bhs': 'Commando BHS',
-    'health-concepcion-bhs': 'Concepcion BHS',
-    'health-curifang-bhs': 'Curifang BHS',
-    'health-dadap-bhs': 'Dadap BHS',
-    'health-lactawan-bhs': 'Lactawan BHS',
-    'health-nangalisan-bhs': 'Nangalisan BHS',
-    'health-ocapon-bhs': 'Ocapon BHS',
-    'health-osmea-bhs': 'Osmeña BHS',
-    'health-paitan-bhs': 'Paitan BHS',
-    'health-pilar-bhs': 'Pilar BHS',
-    'health-poblacion-bhs': 'Poblacion BHS',
-    'health-quezon-bhs': 'Quezon BHS',
-    'health-quirino-bhs': 'Quirino BHS',
-    'health-roxas-bhs': 'Roxas BHS',
-    'health-tucal-bhs': 'Tucal BHS',
-    'health-uddiawan-bhs': 'Uddiawan BHS',
+    'health-rmmmh-name': 'Rogaciano M. Mercado Memorial Hospital',
+    'health-rmmmh-desc':
+      'Pangunahing pampublikong ospital ng distrito na nagbibigay ng 24/7 emergency care, inpatient services, at pangangalaga sa ina.',
+    'health-mendoza-name': 'Mendoza General Hospital',
+    'health-mendoza-desc':
+      'Pribadong ospital na nagbibigay ng serbisyong medikal, emergency care, at diagnostic consultations.',
+    'health-mateo-name': 'Mateo Diagnostic Hospital',
+    'health-mateo-desc':
+      'Pribadong ospital na nag-aalok ng konsultasyong medikal, laboratory diagnostics, at inpatient care.',
+    'health-cabuco-name': 'Dr. Cabuco Hospital',
+    'health-cabuco-desc':
+      'Pribadong ospital na naglilingkod sa mga residente para sa pangkalahatang medikal at inpatient na serbisyo.',
+    'health-saint-marys-name': "Saint Mary's Hospital",
+    'health-saint-marys-desc':
+      'Pribadong pasilidad medikal na nag-aalok ng pangkalahatang serbisyong pangkalusugan, diagnostic, at maternity care.',
     'health-hivcare-cta-eyebrow': 'Opisyal na Direktoryo mula sa DOH',
     'health-hivcare-cta-heading': 'Hanapin ang Pasilidad para sa Paggamot at Pangangalaga sa HIV',
     'health-hivcare-cta-desc':
@@ -770,10 +709,10 @@ const translations: Record<string, Record<string, string>> = {
     'biz-closure-desc': 'Proseso ng pagsasara at clearance ng negosyo',
     'biz-cedula': 'Sedula (CTC)',
     'biz-cedula-desc': 'Community tax certificate para sa mga indibidwal at negosyo',
-    'biz-online-badge': 'Online Services sa pamamagitan ng Filipizen',
+    'biz-online-badge': 'Opisyal na Portal ng Munisipalidad',
     'biz-online-title': 'Online na Transaksyon sa Negosyo',
     'biz-online-subtitle':
-      'Kumpletuhin ang iyong mga transaksyon sa negosyo online sa pamamagitan ng opisyal na portal ng Filipizen',
+      'Tingnan ang mga gabay sa business permit at online na serbisyo ng LGU Santa Maria',
     'biz-billing': 'Online Billing at Pagbabayad ng Negosyo',
     'biz-billing-desc': 'Tingnan at bayaran ang iyong business tax bills online',
 
@@ -785,10 +724,10 @@ const translations: Record<string, Record<string, string>> = {
     'tax-property-desc': 'Taunang buwis sa lupa at mga pagpapabuti',
     'tax-business': 'Buwis sa Negosyo',
     'tax-business-desc': 'Quarterly at taunang pagbabayad ng buwis sa negosyo',
-    'tax-online-badge': 'Online Services sa pamamagitan ng Filipizen',
+    'tax-online-badge': 'Opisyal na Portal ng Munisipalidad',
     'tax-online-title': 'Online na Transaksyon sa Buwis',
     'tax-online-subtitle':
-      'Kumpletuhin ang iyong mga pagbabayad ng buwis online sa pamamagitan ng opisyal na portal ng Filipizen',
+      'Tingnan ang mga detalye ng pagtatasa ng buwis sa ari-arian at negosyo sa LGU Santa Maria',
 
     // Social Services Page - Filipino
     'social-page-title': 'Serbisyong Panlipunan',
@@ -886,29 +825,6 @@ const translations: Record<string, Record<string, string>> = {
     'weather-mainly-clear': 'Halos maaliwalas',
     'weather-location': 'Santa Maria, Bulacan',
 
-    // Homepage - History
-    'history-title': 'Maikling Kasaysayan ng Santa Maria',
-    'history-1760':
-      'Ang orihinal na pangalan ng bayan ay Bintauan, isang pamayanan ng Gaddang na ngayon ay barangay ng Villaverde.',
-    'history-1767':
-      'Ang bayan ay pormal na itinatag ni Padre Alejandro Vidal, isang paring Dominikano na namuno sa isang misyong Espanyol.',
-    'history-1768':
-      'Pinangalanang Lungabang, mula sa salitang Gaddang na lungab na nangangahulugang kuweba. Kalaunan ay binago ng mga Espanyol sa Lumabang.',
-    'history-1851':
-      'Idineklara ni Gobernador Heneral Antonio Urbiztondo ang Lumabang bilang baryo ng Bayombong dahil sa kakulangan ng mga naninirahan at kita.',
-    'history-1853':
-      'Dumating ang mga unang Ilocano, dinala ni Don Diego Lumicao, isang dating gobernadorcillo.',
-    'history-1889':
-      'Pinalitan ang pangalan ng Santa Maria bilang parangal kay Gobernador Heneral Ramon Santa Maria y Llanderal. Ang bayan ay muling binuo ni Padre Juan Villaverde na may 14 na magkakahanay na malapad na kalye, bawat isa ay 20 metro ang lapad, na bumubuo ng 100 parisukat na bloke.',
-    'history-1957':
-      'Ang mga baryo ng Ibung at Bintawan ay pinaghiwalay upang bumuo ng bayan ng Ibung, na kalaunan ay pinalitan ng pangalang Villaverde. Ang lawak ng lupa ng Santa Maria ay nabawasan sa 13,980 ektarya.',
-    'history-once-largest-title': 'Dating Pinakamalaki',
-    'history-once-largest-desc':
-      'Ang Santa Maria ang pinakamalaking munisipalidad sa probinsya hanggang sa pinaghiwalay ang Caliat at Bintawan upang maging Quezon at Villaverde.',
-    'history-urban-planning-title': 'Pagpaplano ng Lungsod',
-    'history-urban-planning-desc':
-      'Ang muling pagbuo noong 1889 ay lumikha ng grid na may 100 parisukat na bloke, bawat isa ay may kabuuang lawak na isang ektarya, na may mga kalye na patungo sa hilaga-timog at silangan-kanluran.',
-
     // Homepage - News
     'news-announcement': 'Anunsyo',
     'news-project': 'Proyekto',
@@ -921,7 +837,7 @@ const translations: Record<string, Record<string, string>> = {
       'Ang na-renovate na wing ng Pampublikong Palengke ng Santa Maria ay bukas na sa mga nagtitinda at publiko.',
     'news-power-title': 'Nakaiskedyul na Pagkaputol ng Kuryente',
     'news-power-desc':
-      'Maintenance na nakaiskedyul para sa Barangay Osmeña sa Dis 1, 8:00 AM - 5:00 PM.',
+      'Maintenance na nakaiskedyul para sa Barangay Poblacion sa Dis 1, 8:00 AM - 5:00 PM.',
 
     // Homepage - Quiz CTA
     'quiz-title': 'Santa Maria Quiz',

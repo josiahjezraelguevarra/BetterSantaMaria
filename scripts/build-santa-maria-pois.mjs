@@ -216,7 +216,7 @@ async function main() {
       address: 'Municipal Compound, Poblacion, Santa Maria, Bulacan',
       description: '24/7 municipal law enforcement headquarters, police clearance desk, and public safety dispatch.',
       coordinates: [120.9608, 14.8196],
-      phone: '0927 400 8033',
+      phone: '(044) 815-2122',
       serviceUrl: '/services/public-safety',
     },
     {

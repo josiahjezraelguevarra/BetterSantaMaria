@@ -20,7 +20,7 @@ BetterSantaMaria.org is a modernized, open-source civic portal built with **Next
 
 ## Open Source for LGUs
 
-This repository is dual-licensed under the **MIT License** and **CC BY 4.0**, forked from the pioneering civic-tech work of [BetterSantaMaria.org](https://bettersantamaria.org) by Ramon Logan Jr. We encourage adoption by other municipalities in support of:
+This repository is dual-licensed under the **MIT License** and **CC BY 4.0**, built upon the open-source civic-tech template pioneered by [BetterSolano.org](https://bettersolano.org) and [BetterGov.ph](https://bettergov.ph). We encourage adoption by other municipalities in support of:
 
 - **Transparency** - Making government budget, ordinances, and services accessible to citizens
 - **Accessibility** - Ensuring services are available to all, including persons with disabilities (WCAG 2.1)
@@ -460,6 +460,6 @@ See [LICENSE](LICENSE) for full details.
 
 Made for the people of Santa Maria, Bulacan
 
-## Developer
+## Maintainers & Credits
 
-[Ramon Logan Jr.](https://ramonloganjr.com/) is a UAE-based full-stack developer and IT professional specializing in web development, design, cloud services, and cybersecurity. He is the developer behind BetterSantaMaria.org, [Abakada.org](https://abakada.org), and the founder of the small cloud-based solutions initiative, [HelloPinas.com](https://hellopinas.com). Ramon actively contributes to civic-tech efforts like [BetterGov.ph](https://bettergov.ph) and is an individual participant in the [OpenJS Foundation](https://openjsf.org/).
+BetterSantaMaria.org is maintained by volunteer civic-tech contributors for the people of Santa Maria, Bulacan ([GitHub repository](https://github.com/josiahjezraelguevarra/BetterSantaMaria)). It builds upon the open-source civic portal architecture created for [BetterSolano.org](https://bettersolano.org) (originally authored by Ramon Logan Jr.) and the broader [BetterGov.ph](https://bettergov.ph) initiative.

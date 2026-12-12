@@ -1,5 +1,5 @@
 # Better Santa Maria - Robots.txt
-# Author: Ramon Logan Jr
+# BetterSantaMaria.org
 # This file tells search engine crawlers which pages to index
 
 User-agent: *

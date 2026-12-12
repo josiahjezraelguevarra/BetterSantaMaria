@@ -23,7 +23,7 @@ export default function LegislativePage() {
           <div className="leg-hero-content">
             <span className="leg-hero-badge"><i className="bi bi-bank2"></i> Sangguniang Bayan</span>
             <h1>Legislative Documents</h1>
-            <p>Ordinances and resolutions of the Sangguniang Bayan ng Solano</p>
+            <p>Ordinances and resolutions of the Sangguniang Bayan ng Santa Maria</p>
           </div>
         </div>
       </section>

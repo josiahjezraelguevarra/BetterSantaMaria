@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
+import demographicsData from '../../../../public/data/demographics.json';
 
 export default function HealthPage() {
   const { t } = useLanguage();
@@ -107,15 +108,15 @@ export default function HealthPage() {
         <div className="container">
           <div className="health-stats-grid">
             <div className="health-stat-card">
-              <span className="health-stat-num">88</span>
+              <span className="health-stat-num">30</span>
               <span className="health-stat-label">{t('health-stat-facilities')}</span>
             </div>
             <div className="health-stat-card">
-              <span className="health-stat-num">3</span>
+              <span className="health-stat-num">5</span>
               <span className="health-stat-label">{t('health-stat-hospitals')}</span>
             </div>
             <div className="health-stat-card">
-              <span className="health-stat-num">22</span>
+              <span className="health-stat-num">24</span>
               <span className="health-stat-label">{t('health-stat-bhs')}</span>
             </div>
             <div className="health-stat-card">
@@ -135,43 +136,61 @@ export default function HealthPage() {
           </h2>
           <div className="health-facilities-grid">
             <div className="health-facility-card health-facility-card--hospital">
-              <div className="health-facility-badge">Tertiary Hospital</div>
-              <h3>{t('health-pltciluis-a-tiam-medical-center')}</h3>
-              <p className="health-facility-desc">
-                {t('health-a-tertiary-level-philhealthaccredited-private')}
-              </p>
+              <div className="health-facility-badge">Public Hospital</div>
+              <h3>{t('health-rmmmh-name')}</h3>
+              <p className="health-facility-desc">{t('health-rmmmh-desc')}</p>
               <div className="health-facility-meta">
                 <span>
                   <i className="bi bi-geo-alt"></i>
-                  <span>{t('health-national-highway-santa-maria')}</span>
+                  <span>Poblacion, Santa Maria, Bulacan</span>
                 </span>
               </div>
             </div>
 
             <div className="health-facility-card health-facility-card--hospital">
               <div className="health-facility-badge">Private Hospital</div>
-              <h3>{t('health-medical-mission-group-hospital-health-services')}</h3>
-              <p className="health-facility-desc">
-                {t('health-also-known-as-new-mmg-hospital-providing-quality')}
-              </p>
+              <h3>{t('health-mendoza-name')}</h3>
+              <p className="health-facility-desc">{t('health-mendoza-desc')}</p>
               <div className="health-facility-meta">
                 <span>
                   <i className="bi bi-geo-alt"></i>
-                  <span>{t('health-bintawan-road-brgy-quezon')}</span>
+                  <span>Brgy. Poblacion, Santa Maria, Bulacan</span>
                 </span>
               </div>
             </div>
 
             <div className="health-facility-card health-facility-card--hospital">
-              <div className="health-facility-badge">Medical Center</div>
-              <h3>{t('health-salubris-inc-salubris-medical-center')}</h3>
-              <p className="health-facility-desc">
-                {t('health-private-medical-center-offering-various')}
-              </p>
+              <div className="health-facility-badge">Private Hospital</div>
+              <h3>{t('health-mateo-name')}</h3>
+              <p className="health-facility-desc">{t('health-mateo-desc')}</p>
               <div className="health-facility-meta">
                 <span>
                   <i className="bi bi-geo-alt"></i>
-                  <span>{t('health-national-highway-santa-maria')}</span>
+                  <span>Brgy. Bagbaguin, Santa Maria, Bulacan</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="health-facility-card health-facility-card--hospital">
+              <div className="health-facility-badge">Private Hospital</div>
+              <h3>{t('health-cabuco-name')}</h3>
+              <p className="health-facility-desc">{t('health-cabuco-desc')}</p>
+              <div className="health-facility-meta">
+                <span>
+                  <i className="bi bi-geo-alt"></i>
+                  <span>Santa Maria - San Jose Road, Brgy. San Jose Patag, Santa Maria, Bulacan</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="health-facility-card health-facility-card--hospital">
+              <div className="health-facility-badge">Private Hospital</div>
+              <h3>{t('health-saint-marys-name')}</h3>
+              <p className="health-facility-desc">{t('health-saint-marys-desc')}</p>
+              <div className="health-facility-meta">
+                <span>
+                  <i className="bi bi-geo-alt"></i>
+                  <span>Brgy. Poblacion, Santa Maria, Bulacan</span>
                 </span>
               </div>
             </div>
@@ -230,72 +249,11 @@ export default function HealthPage() {
           </h2>
           <p className="section-subtitle">{t('health-bhs-subtitle')}</p>
           <div className="health-bhs-grid">
-            <div className="health-bhs-item">
-              <span>{t('health-aggub-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-bagahabag-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-bangaan-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-bangar-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-buenavista-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-calaocan-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-commando-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-concepcion-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-curifang-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-dadap-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-lactawan-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-nangalisan-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-ocapon-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-osmea-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-paitan-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-pilar-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-poblacion-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-quezon-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-quirino-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-roxas-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-tucal-bhs')}</span>
-            </div>
-            <div className="health-bhs-item">
-              <span>{t('health-uddiawan-bhs')}</span>
-            </div>
+            {demographicsData.barangays.map((b) => (
+              <div key={b.slug} className="health-bhs-item">
+                <span>{b.name} BHS</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

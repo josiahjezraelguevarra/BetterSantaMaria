@@ -5,6 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import SearchAutocomplete from '@/components/SearchAutocomplete';
 import SantaMariaMapLoader from '@/components/map/SantaMariaMapLoader';
 import ChicharonRain from '@/components/hero/ChicharonRain';
+import officialsData from '../../public/data/officials.json';
 
 // Temporarily held/hidden — set to true to re-enable falling chicharon in the hero
 const SHOW_HERO_CHICHARON = false;
@@ -422,26 +423,26 @@ export default function HomePage() {
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary mb-3">
                   {t('title-mayor')}
                 </span>
-                <h3 className="text-xl font-bold text-site-text">Hon. Philip A. Dacayo</h3>
-                <p className="text-xs text-site-text-muted mt-0.5">Municipal Mayor • Term: 2025–2028</p>
+                <h3 className="text-xl font-bold text-site-text">{officialsData.mayor.name}</h3>
+                <p className="text-xs text-site-text-muted mt-0.5">{officialsData.mayor.title} • Term: {officialsData.mayor.term}</p>
                 <p className="text-sm text-site-text-light mt-3 leading-relaxed">
                   Executive governance, municipal programs, community development, and public administration of Santa Maria, Bulacan.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5 pt-4 mt-4 border-t border-gray-100">
                 <a
-                  href="mailto:mayor@santamariabulacan.gov.ph"
+                  href={`mailto:${officialsData.mayor.email}`}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 hover:bg-primary hover:text-white transition-colors text-site-text"
                 >
                   <i className="bi bi-envelope"></i>
-                  <span>mayor@santamariabulacan.gov.ph</span>
+                  <span>{officialsData.mayor.email}</span>
                 </a>
                 <a
-                  href="tel:0783265002"
+                  href="tel:0448152122"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 hover:bg-primary hover:text-white transition-colors text-site-text"
                 >
                   <i className="bi bi-telephone"></i>
-                  <span>(078) 326-5002</span>
+                  <span>(044) 815-2122</span>
                 </a>
               </div>
             </div>
@@ -452,26 +453,26 @@ export default function HomePage() {
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary mb-3">
                   {t('title-vice-mayor')}
                 </span>
-                <h3 className="text-xl font-bold text-site-text">Hon. Eduardo D. Tiongson</h3>
-                <p className="text-xs text-site-text-muted mt-0.5">Vice Mayor & Sangguniang Bayan Presiding Officer</p>
+                <h3 className="text-xl font-bold text-site-text">{officialsData.vice_mayor.name}</h3>
+                <p className="text-xs text-site-text-muted mt-0.5">{officialsData.vice_mayor.title}</p>
                 <p className="text-sm text-site-text-light mt-3 leading-relaxed">
                   Municipal legislation, ordinance enactment, resolutions, and legislative oversight of municipal services.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5 pt-4 mt-4 border-t border-gray-100">
                 <a
-                  href="mailto:vicemayor@santamariabulacan.gov.ph"
+                  href={`mailto:${officialsData.vice_mayor.email}`}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 hover:bg-primary hover:text-white transition-colors text-site-text"
                 >
                   <i className="bi bi-envelope"></i>
-                  <span>vicemayor@santamariabulacan.gov.ph</span>
+                  <span>{officialsData.vice_mayor.email}</span>
                 </a>
                 <a
-                  href="tel:0783265003"
+                  href="tel:0448152122"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 hover:bg-primary hover:text-white transition-colors text-site-text"
                 >
                   <i className="bi bi-telephone"></i>
-                  <span>(078) 326-5003</span>
+                  <span>(044) 815-2122</span>
                 </a>
               </div>
             </div>
@@ -504,7 +505,7 @@ export default function HomePage() {
             {/* Contact Details Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <a
-                href="tel:0788053581"
+                href="tel:0448152122"
                 className="group p-4 sm:p-5 rounded-2xl border border-gray-200/80 bg-white hover:border-primary/40 hover:shadow-xs transition-all flex items-start gap-4"
               >
                 <div className="w-11 h-11 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
@@ -514,7 +515,7 @@ export default function HomePage() {
                   <h3 className="text-sm font-bold text-site-text group-hover:text-primary transition-colors">
                     {t('contact-phone')}
                   </h3>
-                  <p className="text-base font-semibold text-site-text mt-0.5">(078) 805-3581</p>
+                  <p className="text-base font-semibold text-site-text mt-0.5">(044) 815-2122</p>
                   <span className="text-xs text-site-text-muted">{t('contact-hours')}</span>
                 </div>
               </a>

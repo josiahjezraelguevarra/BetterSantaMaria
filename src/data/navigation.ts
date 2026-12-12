@@ -35,10 +35,9 @@ export const mainNavigation: NavItem[] = [
 ];
 
 export const hotlines: Hotline[] = [
-  { name: 'Police', number: '0927 400 8033', icon: 'bi-shield-fill' },
-  { name: 'MSWDO', number: '0916 284 0885', icon: 'bi-heart-fill' },
-  { name: 'Fire', number: '0936 062 0305', icon: 'bi-fire' },
-  { name: 'DILG', number: '0906 188 086', icon: 'bi-building' },
-  { name: 'MDRRMO', number: '0926 383 3744', icon: 'bi-exclamation-triangle-fill' },
-  { name: 'R2TMC', number: '0906 819 5569', icon: 'bi-truck' },
+  { name: 'Municipal Hall', number: '(044) 815-2122', icon: 'bi-building' },
+  { name: 'Police (PNP)', number: '(044) 815-2122', icon: 'bi-shield-fill' },
+  { name: 'Fire (BFP)', number: '(044) 815-1111', icon: 'bi-fire' },
+  { name: 'MDRRMO', number: '(044) 815-2222', icon: 'bi-exclamation-triangle-fill' },
+  { name: 'RMMMH Hospital', number: '(044) 815-2588', icon: 'bi-hospital-fill' },
 ];

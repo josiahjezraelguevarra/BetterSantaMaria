@@ -69,7 +69,7 @@ export default function FAQPage() {
                 <details className="faq-accordion">
                   <summary>How long does it take to get a birth certificate?</summary>
                   <div className="faq-answer">
-                    <p>For birth certificates registered in Solano, it typically takes 15-30 minutes while you wait, provided the record is readily available.</p>
+                    <p>For birth certificates registered in Santa Maria, it typically takes 15-30 minutes while you wait, provided the record is readily available.</p>
                   </div>
                 </details>
                 <details className="faq-accordion">
@@ -106,7 +106,7 @@ export default function FAQPage() {
                   </div>
                 </details>
                 <details className="faq-accordion">
-                  <summary>What do I need to start a new business in Solano?</summary>
+                  <summary>What do I need to start a new business in Santa Maria?</summary>
                   <div className="faq-answer">
                     <p>To start a new business, you&apos;ll need:</p>
                     <ul>
@@ -182,13 +182,13 @@ export default function FAQPage() {
                 <details className="faq-accordion">
                   <summary>I found a broken link or error on this website. How do I report it?</summary>
                   <div className="faq-answer">
-                    <p>Thank you for helping us improve! Please send us message at <a href="mailto:volunteer@bettersolano.org">volunteer@bettersolano.org</a> and write &quot;Website Issue&quot; as the subject. Describe the problem and include the page URL if possible.</p>
+                    <p>Thank you for helping us improve! Please send us message at <a href="mailto:volunteer@bettersantamaria.org">volunteer@bettersantamaria.org</a> and write &quot;Website Issue&quot; as the subject. Describe the problem and include the page URL if possible.</p>
                   </div>
                 </details>
                 <details className="faq-accordion">
                   <summary>Is this website mobile-friendly?</summary>
                   <div className="faq-answer">
-                    <p>Yes! Better Solano is fully responsive and optimized for mobile phones, tablets, and desktop computers.</p>
+                    <p>Yes! BetterSantaMaria.org is fully responsive and optimized for mobile phones, tablets, and desktop computers.</p>
                   </div>
                 </details>
               </div>
@@ -198,15 +198,15 @@ export default function FAQPage() {
             <div className="faq-category">
               <div className="faq-category-header">
                 <i className="bi bi-person-badge-fill"></i>
-                <h2>About the Developer</h2>
+                <h2>About the Project</h2>
               </div>
               <div className="faq-list">
                 <details className="faq-accordion">
-                  <summary>Who developed Better Solano?</summary>
+                  <summary>Who maintains BetterSantaMaria.org?</summary>
                   <div className="faq-answer">
-                    <p><a href="https://ramonloganjr.com/" target="_blank" rel="noopener noreferrer">Ramon Logan Jr.</a> is the developer behind BetterSolano.org. Based in the United Arab Emirates, he works in IT and practices full-stack development, helping build practical digital solutions in web development, design, cloud services, and cybersecurity. He also started <a href="https://hellopinas.com" target="_blank" rel="noopener noreferrer">HelloPinas.com</a>, a small cloud-based solutions initiative.</p>
-                    <p>Ramon contributes to <a href="https://bettergov.ph" target="_blank" rel="noopener noreferrer">BetterGov.ph</a>, a volunteer-driven civic-tech effort focused on improving access to local government information and services in the Philippines. He is also an individual participant of the <a href="https://openjsf.org/" target="_blank" rel="noopener noreferrer">OpenJS Foundation</a>, a nonprofit supporting open-source JavaScript communities worldwide.</p>
-                    <p>Ramon has made the Solano Project open source under MIT | CC BY 4.0 to empower community-driven development, and contributions are warmly welcomed from everyone; whether you are a developer, data researcher, designer, content writer, translator, or a concerned citizen of Solano, your participation helps shape the project for all.</p>
+                    <p>BetterSantaMaria.org is a volunteer-led, open-source civic-tech portal dedicated to serving the residents of Santa Maria, Bulacan with accessible local government information and services.</p>
+                    <p>This initiative is part of the broader <a href="https://bettergov.ph" target="_blank" rel="noopener noreferrer">BetterGov.ph</a> civic-tech movement in the Philippines, focused on improving transparency and digital access to municipal services.</p>
+                    <p>The project is open source under MIT | CC BY 4.0 on <a href="https://github.com/josiahjezraelguevarra/BetterSantaMaria" target="_blank" rel="noopener noreferrer">GitHub</a>, and contributions are warmly welcomed from developers, data researchers, designers, content writers, translators, and citizens of Santa Maria.</p>
                   </div>
                 </details>
               </div>
