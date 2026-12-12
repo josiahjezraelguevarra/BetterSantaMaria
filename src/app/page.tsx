@@ -3,6 +3,11 @@
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import SearchAutocomplete from '@/components/SearchAutocomplete';
+import SantaMariaMapLoader from '@/components/map/SantaMariaMapLoader';
+import ChicharonRain from '@/components/hero/ChicharonRain';
+
+// Temporarily held/hidden — set to true to re-enable falling chicharon in the hero
+const SHOW_HERO_CHICHARON = false;
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -11,7 +16,8 @@ export default function HomePage() {
     <>
       {/* Hero Section */}
       <section className="home-hero-v2">
-        <div className="container-site">
+        {SHOW_HERO_CHICHARON && <ChicharonRain />}
+        <div className="container-site relative z-10">
           <div className="home-hero-v2-inner">
             <div className="home-hero-v2-text">
               <h1>{t('hero-welcome')}</h1>
@@ -494,9 +500,9 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Contact Details Column */}
-            <div className="lg:col-span-7 flex flex-col justify-between gap-3">
+          <div className="space-y-6">
+            {/* Contact Details Row */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <a
                 href="tel:0788053581"
                 className="group p-4 sm:p-5 rounded-2xl border border-gray-200/80 bg-white hover:border-primary/40 hover:shadow-xs transition-all flex items-start gap-4"
@@ -520,11 +526,13 @@ export default function HomePage() {
                 <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
                   <i className="bi bi-envelope-fill"></i>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-sm font-bold text-site-text group-hover:text-primary transition-colors">
                     {t('contact-email')}
                   </h3>
-                  <p className="text-base font-semibold text-site-text mt-0.5">lgusantamariabulacan@gmail.com</p>
+                  <p className="text-sm sm:text-base font-semibold text-site-text mt-0.5 truncate">
+                    lgusantamariabulacan@gmail.com
+                  </p>
                   <span className="text-xs text-site-text-muted">{t('contact-response')}</span>
                 </div>
               </a>
@@ -541,32 +549,58 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Municipal Hall Map Column */}
-            <div className="lg:col-span-5 flex flex-col">
-              <div className="rounded-2xl border border-gray-200/80 overflow-hidden bg-white shadow-xs flex-1 flex flex-col">
-                <div className="relative flex-1 min-h-[200px]">
-                  <iframe
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=120.9310%2C14.7997%2C120.9910%2C14.8397&layer=mapnik&marker=14.8197%2C120.9610"
-                    className="w-full h-full min-h-[220px] border-0"
-                    title="Map of Santa Maria, Bulacan Municipal Hall"
-                    loading="lazy"
-                  ></iframe>
+            {/* Interactive 3D Municipality & Barangay Map */}
+            <div className="rounded-2xl border border-gray-200/80 overflow-hidden bg-white shadow-sm">
+              <div className="px-4 sm:px-6 py-3.5 bg-gray-50/80 dark:bg-slate-800/80 border-b border-gray-100 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-base sm:text-lg font-bold text-site-text flex items-center gap-2">
+                      <i className="bi bi-globe-asia-australia text-primary"></i>
+                      <span>{t('map-section-title')}</span>
+                    </h3>
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary/10 text-primary">
+                      24 Barangays
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">
+                      90.92 km²
+                    </span>
+                  </div>
+                  <p className="text-xs text-site-text-muted mt-0.5">
+                    {t('map-section-subtitle')}
+                  </p>
                 </div>
-                <div className="p-3 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between text-xs">
-                  <span className="text-site-text-muted flex items-center gap-1">
-                    <i className="bi bi-pin-map text-primary"></i>
-                    <span>Municipal Hall, Poblacion</span>
-                  </span>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&query=Santa+Maria+Municipal+Hall+Bulacan"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
-                  >
-                    <span>Get Directions</span>
-                    <i className="bi bi-box-arrow-up-right text-[10px]"></i>
-                  </a>
-                </div>
+                <Link
+                  href="/statistics#interactive-map"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white text-xs font-semibold transition-colors shrink-0 self-start sm:self-center"
+                >
+                  <i className="bi bi-bar-chart-fill"></i>
+                  <span>{t('map-explore-data')}</span>
+                  <i className="bi bi-arrow-right"></i>
+                </Link>
+              </div>
+
+              <div className="p-2 sm:p-3 bg-slate-50/50 dark:bg-slate-900/60">
+                <SantaMariaMapLoader
+                  variant="civic"
+                  initialMetric="boundaries"
+                  heightClass="h-[480px] sm:h-[540px] lg:h-[580px]"
+                />
+              </div>
+
+              <div className="px-4 sm:px-6 py-3 bg-gray-50/80 dark:bg-slate-800/80 border-t border-gray-100 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-site-text-muted flex items-center gap-1.5">
+                  <i className="bi bi-pin-map text-primary"></i>
+                  <span>Municipal Hall, Poblacion • Drag to orbit, scroll to zoom, click any barangay or pin</span>
+                </span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Santa+Maria+Municipal+Hall+Bulacan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Get Directions</span>
+                  <i className="bi bi-box-arrow-up-right text-[10px]"></i>
+                </a>
               </div>
             </div>
           </div>

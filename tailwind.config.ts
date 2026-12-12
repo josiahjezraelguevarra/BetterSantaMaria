@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -28,11 +29,12 @@ const config: Config = {
         info: {
           DEFAULT: '#0077be',
         },
-        'bg-alt': '#f8f9fa',
-        'site-bg': '#f8f9fa',
+        'bg-alt': 'rgb(var(--tw-bg-alt) / <alpha-value>)',
+        'site-bg': 'rgb(var(--tw-site-bg) / <alpha-value>)',
         'site-text': {
-          DEFAULT: '#1a1a1a',
-          light: '#666666',
+          DEFAULT: 'rgb(var(--tw-site-text) / <alpha-value>)',
+          light: 'rgb(var(--tw-site-text-light) / <alpha-value>)',
+          muted: 'rgb(var(--tw-site-text-light) / <alpha-value>)',
         },
       },
       maxWidth: {

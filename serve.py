@@ -18,7 +18,15 @@ DIRECTORY = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
 mimetypes.add_type('application/manifest+json', '.webmanifest')
 mimetypes.add_type('image/svg+xml', '.svg')
 mimetypes.add_type('application/javascript', '.js')
+mimetypes.add_type('application/javascript', '.mjs')
+mimetypes.add_type('application/geo+json', '.geojson')
 mimetypes.add_type('text/css', '.css')
+
+ASSET_EXTENSIONS = (
+    '.js', '.mjs', '.css', '.json', '.geojson', '.map',
+    '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico',
+    '.woff', '.woff2', '.ttf', '.pbf', '.webmanifest',
+)
 
 class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -48,6 +56,11 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
             dir_candidate = os.path.join(translated, 'index.html')
             if os.path.exists(dir_candidate):
                 return dir_candidate
+
+        # Never serve HTML 404 fallback for missing static assets or _next chunks
+        clean_path = path.split('?', 1)[0].split('#', 1)[0].lower()
+        if clean_path.startswith('/_next/') or clean_path.endswith(ASSET_EXTENSIONS):
+            return translated
 
         # 404 fallback if available
         fallback_404 = os.path.join(DIRECTORY, '404.html')

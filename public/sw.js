@@ -3,27 +3,22 @@
  * Enterprise-grade PWA with versioned caching, runtime strategies, and offline resilience.
  */
 
-var CACHE_VERSION = 'v3';
+var CACHE_VERSION = 'v6';
 var STATIC_CACHE = 'bettersantamaria-static-' + CACHE_VERSION;
 var RUNTIME_CACHE = 'bettersantamaria-runtime-' + CACHE_VERSION;
-var OFFLINE_URL = '/offline.html';
+var OFFLINE_URL = '/';
 
 // Core shell: precached on install for instant offline load
 var PRECACHE_URLS = [
   '/',
-  '/offline.html',
-  '/assets/css/style.css',
-  '/assets/css/responsive.css',
-  '/assets/css/footer.css',
-  '/assets/css/accessibility.css',
-  '/assets/js/main.js',
-  '/assets/js/translations.js',
-  '/assets/js/info-bar.js',
   '/assets/images/logo/better-santamaria-logo.svg',
   '/assets/images/logo/better-santamaria-logo-white.svg',
   '/assets/images/logo/favicon.svg',
   '/assets/images/logo/favicon.ico',
   '/manifest.webmanifest',
+  '/data/santa-maria-barangays.geojson',
+  '/data/santa-maria-mask.geojson',
+  '/data/santa-maria-landmarks.json',
 ];
 
 // Max items in runtime cache to prevent unbounded growth
@@ -109,7 +104,7 @@ function isFresh(response, maxAge) {
  * Determine if a request is for a static asset
  */
 function isStaticAsset(url) {
-  return /\.(css|js|svg|ico|png|jpg|jpeg|webp|woff2?|ttf|eot|json)(\?.*)?$/i.test(url.pathname);
+  return /\.(css|js|mjs|svg|ico|png|jpg|jpeg|webp|woff2?|ttf|eot|json|geojson)(\?.*)?$/i.test(url.pathname);
 }
 
 /**
@@ -126,6 +121,12 @@ self.addEventListener('fetch', function (event) {
   // Skip non-GET requests and chrome-extension/devtools
   if (event.request.method !== 'GET') return;
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (
+    url.hostname.endsWith('openfreemap.org') ||
+    url.hostname.endsWith('cartocdn.com')
+  ) {
+    return;
+  }
 
   // ── Navigation requests: Network-first with offline fallback ──
   if (event.request.mode === 'navigate') {
@@ -157,7 +158,8 @@ self.addEventListener('fetch', function (event) {
       caches.match(event.request).then(function (cached) {
         var fetchPromise = fetch(event.request)
           .then(function (response) {
-            if (response.ok) {
+            var contentType = response.headers.get('content-type') || '';
+            if (response.ok && contentType.indexOf('text/html') === -1) {
               var clone = response.clone();
               caches.open(STATIC_CACHE).then(function (cache) {
                 cache.put(event.request, clone);

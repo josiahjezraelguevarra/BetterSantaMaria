@@ -20,9 +20,9 @@ export default function Footer() {
   return (
     <footer className="bg-[#0b1526] text-white pt-10 pb-8 mt-auto border-t border-white/5" role="contentinfo">
       <div className="container-site">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 lg:gap-6 mb-8">
           {/* Brand Column */}
-          <div className="flex flex-col gap-4">
+          <div className="col-span-2 md:col-span-1 flex flex-col gap-4">
             <img
               src="/assets/images/logo/better-santamaria-logo-white.svg"
               alt="BetterSantaMaria.org logo"
@@ -101,7 +101,7 @@ export default function Footer() {
           </div>
 
           {/* Transparency & Community */}
-          <div className="flex flex-col items-start">
+          <div className="col-span-2 md:col-span-1 flex flex-col items-start">
             <div
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold mb-3"
               role="status"
