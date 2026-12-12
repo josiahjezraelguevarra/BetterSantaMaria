@@ -6,6 +6,9 @@ import SearchAutocomplete from '@/components/SearchAutocomplete';
 import SantaMariaMapLoader from '@/components/map/SantaMariaMapLoader';
 import ChicharonRain from '@/components/hero/ChicharonRain';
 
+// Temporarily held/hidden — set to true to re-enable falling chicharon in the hero
+const SHOW_HERO_CHICHARON = false;
+
 export default function HomePage() {
   const { t } = useLanguage();
 
@@ -13,7 +16,7 @@ export default function HomePage() {
     <>
       {/* Hero Section */}
       <section className="home-hero-v2">
-        <ChicharonRain />
+        {SHOW_HERO_CHICHARON && <ChicharonRain />}
         <div className="container-site relative z-10">
           <div className="home-hero-v2-inner">
             <div className="home-hero-v2-text">
