@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import SearchAutocomplete from '@/components/SearchAutocomplete';
 import SantaMariaMapLoader from '@/components/map/SantaMariaMapLoader';
+import ChicharonRain from '@/components/hero/ChicharonRain';
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -12,7 +13,8 @@ export default function HomePage() {
     <>
       {/* Hero Section */}
       <section className="home-hero-v2">
-        <div className="container-site">
+        <ChicharonRain />
+        <div className="container-site relative z-10">
           <div className="home-hero-v2-inner">
             <div className="home-hero-v2-text">
               <h1>{t('hero-welcome')}</h1>
@@ -546,7 +548,7 @@ export default function HomePage() {
 
             {/* Interactive 3D Municipality & Barangay Map */}
             <div className="rounded-2xl border border-gray-200/80 overflow-hidden bg-white shadow-sm">
-              <div className="px-4 sm:px-6 py-3.5 bg-gray-50/80 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="px-4 sm:px-6 py-3.5 bg-gray-50/80 dark:bg-slate-800/80 border-b border-gray-100 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-base sm:text-lg font-bold text-site-text flex items-center gap-2">
@@ -574,7 +576,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <div className="p-2 sm:p-3 bg-slate-50/50">
+              <div className="p-2 sm:p-3 bg-slate-50/50 dark:bg-slate-900/60">
                 <SantaMariaMapLoader
                   variant="civic"
                   initialMetric="boundaries"
@@ -582,7 +584,7 @@ export default function HomePage() {
                 />
               </div>
 
-              <div className="px-4 sm:px-6 py-3 bg-gray-50/80 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="px-4 sm:px-6 py-3 bg-gray-50/80 dark:bg-slate-800/80 border-t border-gray-100 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="text-site-text-muted flex items-center gap-1.5">
                   <i className="bi bi-pin-map text-primary"></i>
                   <span>Municipal Hall, Poblacion • Drag to orbit, scroll to zoom, click any barangay or pin</span>

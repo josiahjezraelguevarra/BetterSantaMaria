@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import '@/app/globals.css';
 import ActionBar from '@/components/layout/ActionBar';
 import Header from '@/components/layout/Header';
-import InfoBar from '@/components/layout/InfoBar';
 import Footer from '@/components/layout/Footer';
 import PWAManager from '@/components/PWAManager';
 import { LanguageProvider } from '@/contexts/LanguageContext';
+import { ThemeProvider } from '@/contexts/ThemeContext';
 
 export const viewport: Viewport = {
   themeColor: '#0032a0',
@@ -67,8 +67,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('bsm_theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}})();",
+          }}
+        />
         <link rel="icon" type="image/svg+xml" href="/assets/images/logo/bettersantamaria_logo.svg" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="shortcut icon" href="/favicon.ico" />
@@ -85,17 +91,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <LanguageProvider>
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          <ActionBar />
-          <Header />
-          <InfoBar />
-          <main id="main-content">{children}</main>
-          <Footer />
-          <PWAManager />
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <a href="#main-content" className="skip-link">
+              Skip to main content
+            </a>
+            <ActionBar />
+            <Header />
+            <main id="main-content">{children}</main>
+            <Footer />
+            <PWAManager />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

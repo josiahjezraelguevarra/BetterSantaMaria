@@ -16,6 +16,7 @@ import type {
   SantaMariaMapProps,
 } from '@/types/map';
 import SvgBarangayFallback from './SvgBarangayFallback';
+import { useTheme } from '@/contexts/ThemeContext';
 
 const SOURCE_MASK = 'santa-maria-mask';
 const SOURCE_BARANGAYS = 'santa-maria-barangays';
@@ -471,11 +472,15 @@ export default function SantaMariaMap3D({
   const [retryToken, setRetryToken] = useState(0);
 
   const hasSidebar = variant === 'civic';
+  const { theme } = useTheme();
 
   const [metric, setMetric] = useState<MapMetricMode>(
     initialMetric ?? (variant === 'statistics' ? 'population' : 'boundaries')
   );
-  const [styleId, setStyleId] = useState<MapStyleId>('positron');
+  const [styleId, setStyleId] = useState<MapStyleId>(() =>
+    theme === 'dark' ? 'dark' : 'positron'
+  );
+  const prevThemeRef = useRef(theme);
   const [is3D, setIs3D] = useState<boolean>(() => !prefersReducedMotion());
   const [showLandmarks, setShowLandmarks] = useState<boolean>(variant === 'civic');
   const [landmarkFilter, setLandmarkFilter] = useState<LandmarkCategoryFilter>('all');
@@ -1164,6 +1169,18 @@ export default function SantaMariaMap3D({
     [syncCustomLayers]
   );
 
+  // Sync map basemap automatically when site theme changes
+  useEffect(() => {
+    if (prevThemeRef.current === theme) return;
+    prevThemeRef.current = theme;
+    const nextStyle: MapStyleId = theme === 'dark' ? 'dark' : 'positron';
+    if (mapReadyRef.current) {
+      handleStyleSwitch(nextStyle);
+    } else {
+      setStyleId(nextStyle);
+    }
+  }, [theme, handleStyleSwitch]);
+
   // Sync metric, 3D/2D mode, and classification filter updates
   useEffect(() => {
     const map = mapRef.current;
@@ -1431,10 +1448,10 @@ export default function SantaMariaMap3D({
   if (loadingData) {
     return (
       <div
-        className={`w-full ${heightClass} rounded-2xl bg-slate-100 border border-gray-200/80 animate-pulse flex flex-col items-center justify-center gap-3 text-slate-600`}
+        className={`w-full ${heightClass} rounded-2xl bg-slate-100 dark:bg-slate-900 border border-gray-200/80 dark:border-slate-800 animate-pulse flex flex-col items-center justify-center gap-3 text-slate-600 dark:text-slate-300`}
         role="status"
       >
-        <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl">
+        <div className="w-12 h-12 rounded-2xl bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-300 flex items-center justify-center text-2xl">
           <i className="bi bi-globe-asia-australia" />
         </div>
         <div className="text-sm font-semibold">Loading Santa Maria 3D Geo-Data...</div>
@@ -1445,9 +1462,9 @@ export default function SantaMariaMap3D({
   if (dataError || !geojson) {
     return (
       <div
-        className={`w-full ${heightClass} rounded-2xl bg-slate-50 border border-red-200 flex flex-col items-center justify-center gap-3 p-6 text-center`}
+        className={`w-full ${heightClass} rounded-2xl bg-slate-50 dark:bg-slate-900 border border-red-200 dark:border-red-900/50 flex flex-col items-center justify-center gap-3 p-6 text-center`}
       >
-        <div className="w-12 h-12 rounded-2xl bg-red-50 text-danger flex items-center justify-center text-2xl">
+        <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/60 text-danger flex items-center justify-center text-2xl">
           <i className="bi bi-exclamation-triangle-fill" />
         </div>
         <h3 className="text-base font-bold text-site-text">Unable to Load Municipality Map</h3>
@@ -1463,7 +1480,7 @@ export default function SantaMariaMap3D({
     );
   }
 
-  const isDarkBasemap = MAP_STYLES[styleId].dark && !fallbackReason;
+  const isDarkBasemap = (MAP_STYLES[styleId].dark || theme === 'dark') && !fallbackReason;
   const metricOptions: { id: MapMetricMode; label: string }[] =
     variant === 'civic'
       ? [
@@ -1479,7 +1496,7 @@ export default function SantaMariaMap3D({
 
   return (
     <div
-      className={`relative w-full ${heightClass} rounded-2xl overflow-hidden bg-slate-100 select-none`}
+      className={`relative w-full ${heightClass} rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-950 select-none`}
     >
       {/* Map Canvas or Accessible SVG Fallback */}
       {fallbackReason ? (
@@ -1510,9 +1527,9 @@ export default function SantaMariaMap3D({
             type="button"
             onClick={() => setSidebarOpen(true)}
             aria-label="Open 24 Barangays directory"
-            className="pointer-events-auto inline-flex items-center gap-2 px-3 py-2 min-h-[40px] rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md text-xs font-semibold text-site-text hover:border-primary/50 hover:text-primary transition-all"
+            className="pointer-events-auto inline-flex items-center gap-2 px-3 py-2 min-h-[40px] rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-gray-200/90 dark:border-slate-700/90 shadow-md text-xs font-semibold text-site-text hover:border-primary/50 hover:text-primary dark:hover:text-blue-400 transition-all"
           >
-            <i className="bi bi-list-ul text-primary" />
+            <i className="bi bi-list-ul text-primary dark:text-blue-400" />
             <span>Explore 24 Barangays</span>
           </button>
         ) : (
@@ -1522,7 +1539,7 @@ export default function SantaMariaMap3D({
         <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-1.5 ml-auto">
           {/* Metric Switcher */}
           <div
-            className="inline-flex items-center p-1 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md"
+            className="inline-flex items-center p-1 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-gray-200/90 dark:border-slate-700/90 shadow-md"
             role="group"
             aria-label="Map layer metric"
           >
@@ -1534,7 +1551,7 @@ export default function SantaMariaMap3D({
                 className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors ${
                   metric === opt.id
                     ? 'bg-primary text-white shadow-xs'
-                    : 'text-gray-700 hover:bg-gray-100'
+                    : 'text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800'
                 }`}
               >
                 {opt.label}
@@ -1544,7 +1561,7 @@ export default function SantaMariaMap3D({
 
           {/* 3D / 2D + Optional Civic Controls */}
           {!fallbackReason && (
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-gray-200/90 dark:border-slate-700/90 shadow-md">
               <button
                 type="button"
                 onClick={toggle3DMode}
@@ -1553,7 +1570,7 @@ export default function SantaMariaMap3D({
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                   is3D
                     ? 'bg-accent text-white shadow-xs'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    : 'bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-200 hover:bg-gray-200 dark:hover:bg-slate-700'
                 }`}
               >
                 {is3D ? '3D' : '2D'}
@@ -1561,7 +1578,7 @@ export default function SantaMariaMap3D({
 
               {variant === 'civic' && (
                 <>
-                  <div className="hidden sm:block h-4 w-px bg-gray-200" />
+                  <div className="hidden sm:block h-4 w-px bg-gray-200 dark:bg-slate-700" />
                   <button
                     type="button"
                     onClick={() =>
@@ -1571,8 +1588,8 @@ export default function SantaMariaMap3D({
                     title={styleId === 'dark' ? 'Light map' : 'Dark map'}
                     className={`hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                       styleId === 'dark' && !offlineTiles
-                        ? 'bg-slate-900 text-white'
-                        : 'text-gray-600 hover:bg-gray-100'
+                        ? 'bg-slate-900 dark:bg-slate-800 text-white'
+                        : 'text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     <i className={`bi ${styleId === 'dark' ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`} />
@@ -1585,8 +1602,8 @@ export default function SantaMariaMap3D({
                     title={showLandmarks ? 'Hide landmark pins' : 'Show landmark pins'}
                     className={`px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1 ${
                       showLandmarks
-                        ? 'bg-primary/10 text-primary'
-                        : 'text-gray-600 hover:bg-gray-100'
+                        ? 'bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-300'
+                        : 'text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     <i className="bi bi-pin-map-fill" />
@@ -1608,7 +1625,7 @@ export default function SantaMariaMap3D({
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border backdrop-blur-md shadow-md text-xs font-semibold transition-all ${
                 filterOpen || activeFilterCount > 0
                   ? 'bg-primary text-white border-primary'
-                  : 'bg-white/95 text-gray-700 border-gray-200/90 hover:border-primary/40 hover:text-primary'
+                  : 'bg-white/95 dark:bg-slate-900/95 text-gray-700 dark:text-slate-200 border-gray-200/90 dark:border-slate-700/90 hover:border-primary/40 hover:text-primary dark:hover:text-blue-400'
               }`}
             >
               <i className="bi bi-sliders2 text-xs" />
@@ -1629,7 +1646,7 @@ export default function SantaMariaMap3D({
               <div
                 role="dialog"
                 aria-label="Map filter options"
-                className="absolute right-0 mt-2 w-72 rounded-2xl bg-white/[0.98] backdrop-blur-md border border-gray-200/90 shadow-xl p-3.5 z-40 text-site-text space-y-3"
+                className="absolute right-0 mt-2 w-72 rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-md border border-gray-200/90 dark:border-slate-700/90 shadow-xl p-3.5 z-40 text-site-text space-y-3"
               >
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-wider text-site-text-muted mb-1.5">
@@ -1644,7 +1661,7 @@ export default function SantaMariaMap3D({
                         className={`py-1.5 px-2 rounded-xl text-xs font-semibold border transition-colors ${
                           activeFilter === cls
                             ? 'bg-primary text-white border-primary shadow-xs'
-                            : 'bg-slate-50 text-gray-700 border-gray-200 hover:border-primary/40'
+                            : 'bg-slate-50 dark:bg-slate-800 text-gray-700 dark:text-slate-200 border-gray-200 dark:border-slate-700 hover:border-primary/40'
                         }`}
                       >
                         {cls}
@@ -1668,7 +1685,7 @@ export default function SantaMariaMap3D({
                         className={`py-1.5 px-2.5 rounded-xl text-xs font-semibold border text-left transition-colors ${
                           landmarkFilter === 'all'
                             ? 'bg-primary text-white border-primary shadow-xs'
-                            : 'bg-slate-50 text-gray-700 border-gray-200 hover:border-primary/40'
+                            : 'bg-slate-50 dark:bg-slate-800 text-gray-700 dark:text-slate-200 border-gray-200 dark:border-slate-700 hover:border-primary/40'
                         }`}
                       >
                         All ({landmarkCounts.all})
@@ -1692,7 +1709,7 @@ export default function SantaMariaMap3D({
                           className={`py-1.5 px-2.5 rounded-xl text-xs font-semibold border text-left transition-colors inline-flex items-center gap-1.5 ${
                             landmarkFilter === cat
                               ? 'text-white border-transparent shadow-xs'
-                              : 'bg-slate-50 text-gray-700 border-gray-200 hover:border-primary/40'
+                              : 'bg-slate-50 dark:bg-slate-800 text-gray-700 dark:text-slate-200 border-gray-200 dark:border-slate-700 hover:border-primary/40'
                           }`}
                           style={
                             landmarkFilter === cat
@@ -1730,7 +1747,7 @@ export default function SantaMariaMap3D({
                           className={`py-1.5 px-2 rounded-xl text-xs font-semibold border transition-colors ${
                             activeDistrict === dist
                               ? 'bg-primary text-white border-primary shadow-xs'
-                              : 'bg-slate-50 text-gray-700 border-gray-200 hover:border-primary/40'
+                              : 'bg-slate-50 dark:bg-slate-800 text-gray-700 dark:text-slate-200 border-gray-200 dark:border-slate-700 hover:border-primary/40'
                           }`}
                         >
                           {dist}
@@ -1741,7 +1758,7 @@ export default function SantaMariaMap3D({
                 )}
 
                 {activeFilterCount > 0 && (
-                  <div className="pt-2 border-t border-gray-100 flex justify-end">
+                  <div className="pt-2 border-t border-gray-100 dark:border-slate-800 flex justify-end">
                     <button
                       type="button"
                       onClick={() => {
@@ -1749,7 +1766,7 @@ export default function SantaMariaMap3D({
                         handleDistrictSelect('All');
                         setLandmarkFilter('all');
                       }}
-                      className="text-xs font-semibold text-primary hover:underline"
+                      className="text-xs font-semibold text-primary dark:text-blue-400 hover:underline"
                     >
                       Reset filters
                     </button>
@@ -1761,13 +1778,13 @@ export default function SantaMariaMap3D({
 
           {/* Zoom & Reset Controls */}
           {!fallbackReason && (
-            <div className="inline-flex items-center p-1 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md">
+            <div className="inline-flex items-center p-1 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-gray-200/90 dark:border-slate-700/90 shadow-md">
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomIn({ duration: 300 })}
                 aria-label="Zoom in"
                 title="Zoom in"
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-700 hover:bg-gray-100 transition-colors"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
               >
                 <i className="bi bi-plus-lg text-xs" />
               </button>
@@ -1776,7 +1793,7 @@ export default function SantaMariaMap3D({
                 onClick={() => mapRef.current?.zoomOut({ duration: 300 })}
                 aria-label="Zoom out"
                 title="Zoom out"
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-700 hover:bg-gray-100 transition-colors"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
               >
                 <i className="bi bi-dash-lg text-xs" />
               </button>
@@ -1785,7 +1802,7 @@ export default function SantaMariaMap3D({
                 onClick={resetMunicipalityView}
                 aria-label="Reset full municipality view"
                 title="Reset full municipality view"
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-primary hover:bg-primary/10 transition-colors"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-primary dark:text-blue-400 hover:bg-primary/10 dark:hover:bg-blue-500/20 transition-colors"
               >
                 <i className="bi bi-arrows-fullscreen text-xs" />
               </button>
@@ -1798,11 +1815,11 @@ export default function SantaMariaMap3D({
       {hasSidebar && sidebarOpen && (
         <aside
           aria-label="Santa Maria Barangays and Landmarks Directory"
-          className="absolute top-3 left-3 bottom-3 z-30 w-[calc(100%-1.5rem)] max-w-[260px] rounded-2xl bg-white/[0.98] backdrop-blur-md border border-gray-200/90 shadow-lg flex flex-col overflow-hidden"
+          className="absolute top-3 left-3 bottom-3 z-30 w-[calc(100%-1.5rem)] max-w-[260px] rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-md border border-gray-200/90 dark:border-slate-700/90 shadow-lg flex flex-col overflow-hidden"
         >
-          <div className="p-3 border-b border-gray-100 flex items-center justify-between gap-2">
+          <div className="p-3 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between gap-2">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 flex items-center gap-1.5">
                 <i className="bi bi-compass-fill" />
                 <span>Santa Maria, Bulacan</span>
               </div>
@@ -1814,35 +1831,35 @@ export default function SantaMariaMap3D({
               type="button"
               onClick={() => setSidebarOpen(false)}
               aria-label="Collapse barangay directory"
-              className="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-500 hover:text-site-text transition-colors"
+              className="w-8 h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 flex items-center justify-center text-gray-500 dark:text-slate-400 hover:text-site-text transition-colors"
             >
               <i className="bi bi-x-lg text-xs" />
             </button>
           </div>
 
           {/* Search Input */}
-          <div className="p-2.5 border-b border-gray-100 space-y-2">
+          <div className="p-2.5 border-b border-gray-100 dark:border-slate-800 space-y-2">
             <div className="relative">
-              <i className="bi bi-search absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-gray-400" />
+              <i className="bi bi-search absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-gray-400 dark:text-slate-500" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search barangay or landmark..."
                 aria-label="Search barangay or landmark"
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-gray-200 bg-white text-site-text placeholder:text-gray-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-site-text placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
             {variant === 'civic' && (
-              <div className="grid grid-cols-2 gap-1 p-0.5 bg-gray-100 rounded-lg text-[11px] font-semibold">
+              <div className="grid grid-cols-2 gap-1 p-0.5 bg-gray-100 dark:bg-slate-800 rounded-lg text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setSidebarTab('barangays')}
                   className={`py-1 rounded-md transition-colors ${
                     sidebarTab === 'barangays'
-                      ? 'bg-white text-primary shadow-xs'
-                      : 'text-gray-600 hover:text-site-text'
+                      ? 'bg-white dark:bg-slate-700 text-primary dark:text-blue-300 shadow-xs'
+                      : 'text-gray-600 dark:text-slate-300 hover:text-site-text'
                   }`}
                 >
                   Barangays (24)
@@ -1855,8 +1872,8 @@ export default function SantaMariaMap3D({
                   }}
                   className={`py-1 rounded-md transition-colors ${
                     sidebarTab === 'landmarks'
-                      ? 'bg-white text-primary shadow-xs'
-                      : 'text-gray-600 hover:text-site-text'
+                      ? 'bg-white dark:bg-slate-700 text-primary dark:text-blue-300 shadow-xs'
+                      : 'text-gray-600 dark:text-slate-300 hover:text-site-text'
                   }`}
                 >
                   Places ({landmarks.length})
@@ -1872,7 +1889,7 @@ export default function SantaMariaMap3D({
                   className={`py-1 px-2 rounded-lg border transition-colors ${
                     landmarkFilter === 'all'
                       ? 'bg-primary text-white border-primary'
-                      : 'bg-white text-gray-600 border-gray-200 hover:border-primary/40'
+                      : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:border-primary/40'
                   }`}
                 >
                   All ({landmarkCounts.all})
@@ -1890,7 +1907,7 @@ export default function SantaMariaMap3D({
                     className={`py-1 px-2 rounded-lg border transition-colors inline-flex items-center gap-1 ${
                       landmarkFilter === cat
                         ? 'text-white border-transparent'
-                        : 'bg-white text-gray-600 border-gray-200 hover:border-primary/40'
+                        : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:border-primary/40'
                     }`}
                     style={
                       landmarkFilter === cat
@@ -1923,7 +1940,7 @@ export default function SantaMariaMap3D({
                     className={`flex-1 py-1 px-2 rounded-lg border transition-colors ${
                       activeFilter === cls
                         ? 'bg-primary text-white border-primary'
-                        : 'bg-white text-gray-600 border-gray-200 hover:border-primary/40'
+                        : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:border-primary/40'
                     }`}
                   >
                     {cls === 'All' ? 'All (24)' : `${cls} (12)`}
@@ -1951,8 +1968,8 @@ export default function SantaMariaMap3D({
                       }}
                       className={`w-full text-left px-2.5 py-2 rounded-xl transition-all flex items-center justify-between gap-2 ${
                         isActive
-                          ? 'bg-primary/10 ring-1 ring-primary/40 text-primary'
-                          : 'hover:bg-gray-100/80 text-site-text'
+                          ? 'bg-primary/10 dark:bg-blue-500/20 ring-1 ring-primary/40 text-primary dark:text-blue-300'
+                          : 'hover:bg-gray-100/80 dark:hover:bg-slate-800 text-site-text'
                       }`}
                     >
                       <div className="min-w-0">
@@ -2011,11 +2028,11 @@ export default function SantaMariaMap3D({
                         setSidebarOpen(false);
                       }
                     }}
-                    className={`w-full text-left px-2.5 py-2 rounded-xl transition-all flex items-start gap-2.5 ${
-                      isActive
-                        ? 'bg-primary/10 ring-1 ring-primary/40 text-primary'
-                        : 'hover:bg-gray-100/80 text-site-text'
-                    }`}
+                      className={`w-full text-left px-2.5 py-2 rounded-xl transition-all flex items-start gap-2.5 ${
+                        isActive
+                          ? 'bg-primary/10 dark:bg-blue-500/20 ring-1 ring-primary/40 text-primary dark:text-blue-300'
+                          : 'hover:bg-gray-100/80 dark:hover:bg-slate-800 text-site-text'
+                      }`}
                   >
                     <span
                       className="w-7 h-7 rounded-lg text-white flex items-center justify-center text-xs shrink-0 mt-0.5"
@@ -2099,8 +2116,12 @@ export default function SantaMariaMap3D({
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                     selectedBarangay.classification === 'Urban'
-                      ? 'bg-primary/15 text-primary'
-                      : 'bg-emerald-500/15 text-emerald-600'
+                      ? isDarkBasemap
+                        ? 'bg-blue-500/20 text-blue-300'
+                        : 'bg-primary/15 text-primary'
+                      : isDarkBasemap
+                        ? 'bg-emerald-500/20 text-emerald-300'
+                        : 'bg-emerald-500/15 text-emerald-600'
                   }`}
                 >
                   {selectedBarangay.classification}
@@ -2183,8 +2204,12 @@ export default function SantaMariaMap3D({
               <span
                 className={`font-bold ${
                   selectedBarangay.population2020 >= MUNICIPAL_AVG_POP
-                    ? 'text-primary'
-                    : 'text-emerald-600'
+                    ? isDarkBasemap
+                      ? 'text-blue-400'
+                      : 'text-primary'
+                    : isDarkBasemap
+                      ? 'text-emerald-400'
+                      : 'text-emerald-600'
                 }`}
               >
                 {selectedBarangay.population2020 >= MUNICIPAL_AVG_POP ? '+' : ''}

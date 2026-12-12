@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local `wrangler dev` testing (never commit real secrets)
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+RATE_LIMIT_SALT=local-dev-salt-change-in-production
+ADMIN_API_TOKEN=local-dev-admin-token-change-in-production
+ALLOW_DEV_TURNSTILE=true

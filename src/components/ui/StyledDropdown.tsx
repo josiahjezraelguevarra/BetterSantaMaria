@@ -65,18 +65,18 @@ export default function StyledDropdown<T extends string>({
         aria-expanded={open}
         aria-label={ariaLabel}
         onClick={() => setOpen((prev) => !prev)}
-        className={`inline-flex items-center justify-between gap-2 bg-white border border-gray-200 hover:border-primary/40 hover:bg-slate-50/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-site-text shadow-sm transition-all cursor-pointer ${
+        className={`inline-flex items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 hover:border-primary/40 dark:hover:border-blue-400/50 hover:bg-slate-50/70 dark:hover:bg-slate-800 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-site-text shadow-sm transition-all cursor-pointer ${
           open ? 'border-primary/50 ring-2 ring-primary/15' : ''
         }`}
       >
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          {iconClass && <i className={`bi ${iconClass} text-primary/80 text-xs`} />}
-          {prefix && <span className="text-gray-500 font-medium">{prefix}</span>}
+          {iconClass && <i className={`bi ${iconClass} text-primary/80 dark:text-blue-400 text-xs`} />}
+          {prefix && <span className="text-gray-500 dark:text-slate-400 font-medium">{prefix}</span>}
           <span>{selectedOption?.label}</span>
         </span>
         <i
-          className={`bi bi-chevron-down text-[11px] text-gray-500 transition-transform duration-150 ${
-            open ? 'rotate-180 text-primary' : ''
+          className={`bi bi-chevron-down text-[11px] text-gray-500 dark:text-slate-400 transition-transform duration-150 ${
+            open ? 'rotate-180 text-primary dark:text-blue-400' : ''
           }`}
         />
       </button>
@@ -85,7 +85,7 @@ export default function StyledDropdown<T extends string>({
         <div
           role="listbox"
           aria-label={ariaLabel}
-          className={`absolute top-full mt-1.5 min-w-[210px] z-40 rounded-2xl bg-white/[0.98] backdrop-blur-md border border-gray-200/80 shadow-xl p-1.5 space-y-0.5 ${
+          className={`absolute top-full mt-1.5 min-w-[210px] z-40 rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-md border border-gray-200/80 dark:border-slate-700/80 shadow-xl p-1.5 space-y-0.5 ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >
@@ -103,12 +103,12 @@ export default function StyledDropdown<T extends string>({
                 }}
                 className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm transition-colors ${
                   isSelected
-                    ? 'bg-primary/10 text-primary font-semibold'
-                    : 'text-site-text hover:bg-slate-100/80 font-medium'
+                    ? 'bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-300 font-semibold'
+                    : 'text-site-text hover:bg-slate-100/80 dark:hover:bg-slate-800 font-medium'
                 }`}
               >
                 <span>{opt.label}</span>
-                {isSelected && <i className="bi bi-check2 text-sm text-primary shrink-0" />}
+                {isSelected && <i className="bi bi-check2 text-sm text-primary dark:text-blue-300 shrink-0" />}
               </button>
             );
           })}

@@ -20,3 +20,8 @@ release/
 data/backups/
 
 *.tsbuildinfo
+
+# Cloudflare Wrangler local state & secrets
+.wrangler/
+.dev.vars
+worker-configuration.d.ts

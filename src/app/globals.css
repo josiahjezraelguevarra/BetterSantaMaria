@@ -3,8 +3,37 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --tw-site-bg: 248 249 250;
+    --tw-bg-alt: 248 249 250;
+    --tw-site-text: 26 26 26;
+    --tw-site-text-light: 102 102 102;
+    --color-bg: #ffffff;
+    --color-bg-alt: #f8f9fa;
+    --color-primary: #0032a0;
+    --color-text: #1a1a1a;
+    --color-text-light: #666666;
+    --color-text-muted: #666666;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-lg: 2rem;
+  }
+
+  html.dark {
+    --tw-site-bg: 11 18 32;
+    --tw-bg-alt: 15 23 42;
+    --tw-site-text: 241 245 249;
+    --tw-site-text-light: 148 163 184;
+    --color-bg: #111c2e;
+    --color-bg-alt: #0f172a;
+    --color-primary: #3b82f6;
+    --color-text: #f1f5f9;
+    --color-text-light: #94a3b8;
+    --color-text-muted: #94a3b8;
+  }
+
   body {
-    @apply font-sans text-site-text bg-white antialiased;
+    @apply font-sans text-site-text bg-white dark:bg-[#0b1220] antialiased transition-colors duration-200;
     line-height: 1.6;
   }
 
@@ -14,15 +43,19 @@
   }
 
   select {
-    @apply appearance-none bg-white border border-gray-200 rounded-xl px-3.5 py-2 pr-9 text-sm font-semibold text-site-text shadow-sm transition-all cursor-pointer;
+    @apply appearance-none bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-xl px-3.5 py-2 pr-9 text-sm font-semibold text-site-text shadow-sm transition-all cursor-pointer;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.7rem center;
     background-size: 0.95rem 0.95rem;
   }
 
+  html.dark select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  }
+
   select:hover {
-    @apply border-primary/40 bg-slate-50/70;
+    @apply border-primary/40 dark:border-blue-400/50 bg-slate-50/70 dark:bg-slate-800;
   }
 
   select:focus {
@@ -60,7 +93,7 @@
 
   /* Hero Section */
   .home-hero-v2 {
-    @apply bg-gradient-to-br from-primary via-primary-dark to-secondary py-8 lg:py-12 text-white relative overflow-hidden;
+    @apply bg-gradient-to-br from-primary via-primary-dark to-secondary dark:from-[#081328] dark:via-[#0d1d3b] dark:to-[#132a52] py-8 lg:py-12 text-white relative overflow-hidden;
   }
 
   .home-hero-v2-inner {
@@ -84,7 +117,7 @@
   }
 
   .home-search-box {
-    @apply bg-white rounded-2xl p-5 sm:p-6 shadow-xl text-site-text;
+    @apply bg-white dark:bg-slate-900/95 dark:border dark:border-slate-700/80 rounded-2xl p-5 sm:p-6 shadow-xl text-site-text;
   }
 
   .home-search-box h2 {
@@ -104,7 +137,7 @@
   }
 
   .home-search-tags a {
-    @apply px-2.5 py-1 bg-bg-alt rounded-full text-primary hover:bg-primary/10 transition-colors font-medium;
+    @apply px-2.5 py-1 bg-bg-alt dark:bg-slate-800 rounded-full text-primary dark:text-blue-300 hover:bg-primary/10 dark:hover:bg-blue-500/20 transition-colors font-medium;
   }
 
   /* Appointment CTA */
@@ -226,7 +259,7 @@
 
   /* Common Page Header */
   .page-header {
-    @apply bg-gradient-to-br from-primary via-primary-dark to-secondary py-6 lg:py-8 text-white relative;
+    @apply bg-gradient-to-br from-primary via-primary-dark to-secondary dark:from-[#081328] dark:via-[#0d1d3b] dark:to-[#132a52] py-6 lg:py-8 text-white relative;
   }
 
   .page-header-content {
@@ -355,7 +388,7 @@
 
   /* Legal Pages (Privacy & Terms) */
   .legal-hero {
-    @apply bg-gradient-to-br from-primary via-primary-dark to-secondary py-6 lg:py-8 text-white;
+    @apply bg-gradient-to-br from-primary via-primary-dark to-secondary dark:from-[#081328] dark:via-[#0d1d3b] dark:to-[#132a52] py-6 lg:py-8 text-white;
   }
 
   .legal-hero-content {
@@ -420,7 +453,7 @@
 
   /* Legislative Components */
   .leg-hero {
-    @apply bg-gradient-to-br from-primary via-primary-dark to-secondary py-6 lg:py-8 text-white;
+    @apply bg-gradient-to-br from-primary via-primary-dark to-secondary dark:from-[#081328] dark:via-[#0d1d3b] dark:to-[#132a52] py-6 lg:py-8 text-white;
   }
 
   .leg-hero-content {
@@ -654,12 +687,22 @@
 
 .hotline-items-track {
   display: flex;
+  width: max-content;
   white-space: nowrap;
-  animation: marquee 25s linear infinite;
+  will-change: transform;
+  animation: marquee 26s linear infinite;
 }
 
-.hotline-items-track:hover {
+.hotline-items-track:hover,
+.hotline-items-track:focus-within,
+.hotline-items-track:active {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotline-items-track {
+    animation: none;
+  }
 }
 
 /* Interactive 3D Map & Civic Landmark Pins */
@@ -730,5 +773,219 @@
 @media (prefers-reduced-motion: reduce) {
   .sm-landmark-pin--hall::after {
     animation: none;
+  }
+}
+
+/* Falling Chicharon Hero Animation */
+@keyframes chicharon-fall {
+  0% {
+    transform: translate3d(0, -56px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--chicharon-opacity, 0.3);
+  }
+  85% {
+    opacity: var(--chicharon-opacity, 0.3);
+  }
+  100% {
+    transform: translate3d(var(--chicharon-drift, 18px), 440px, 0) rotate(var(--chicharon-spin, 240deg));
+    opacity: 0;
+  }
+}
+
+.chicharon-fall-piece {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: chicharon-fall var(--chicharon-dur, 13s) linear infinite;
+  animation-delay: var(--chicharon-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chicharon-fall-piece {
+    animation: none;
+    opacity: 0.14;
+    transform: translate3d(0, 72px, 0);
+  }
+}
+
+/* Site-Wide Dark Mode Scoped Surface & Contrast Overrides */
+html.dark .maplibregl-ctrl-attrib {
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .maplibregl-ctrl-attrib a {
+  color: #93c5fd !important;
+}
+
+html.dark main .bg-white,
+html.dark main .card-civic,
+html.dark main .home-service-card,
+html.dark main .home-stat-card,
+html.dark main .a11y-section,
+html.dark main .faq-category,
+html.dark main .faq-answer,
+html.dark main .legal-toc,
+html.dark main .legal-article,
+html.dark main .leg-categories,
+html.dark main .leg-category-card,
+html.dark main .leg-tab-btn,
+html.dark main .leg-flow-step,
+html.dark main .info-card,
+html.dark main .category-tag,
+html.dark main .table-responsive,
+html.dark main .news-card,
+html.dark main .sitemap-section,
+html.dark main .appointment-cta-btn--outline {
+  background-color: #111c2e;
+  border-color: rgba(51, 65, 85, 0.78);
+}
+
+html.dark main .leg-tab-btn.active {
+  background-color: #0032a0;
+  border-color: #0032a0;
+  color: #ffffff;
+}
+
+html.dark main .appointment-cta-section,
+html.dark main .legal-content,
+html.dark main .leg-process,
+html.dark main .a11y-feature,
+html.dark main .faq-accordion summary,
+html.dark main .data-table thead,
+html.dark main .bg-gray-50,
+html.dark main .bg-gray-50\/80,
+html.dark main .bg-slate-50,
+html.dark main .bg-slate-50\/50,
+html.dark main .bg-slate-50\/70,
+html.dark main .bg-gray-100,
+html.dark main .bg-slate-100 {
+  background-color: #172338;
+  border-color: rgba(51, 65, 85, 0.78);
+}
+
+html.dark main .border-gray-100,
+html.dark main .border-gray-200,
+html.dark main .border-gray-200\/80,
+html.dark main .border-gray-200\/60,
+html.dark main .border-slate-200,
+html.dark main .border-slate-100,
+html.dark main .a11y-section h2,
+html.dark main .faq-category-header,
+html.dark main .faq-accordion,
+html.dark main .legal-section h2,
+html.dark main .sitemap-section h2,
+html.dark main .data-table td {
+  border-color: rgba(51, 65, 85, 0.78);
+}
+
+html.dark main .a11y-conformance-badge {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+html.dark main .hover\:bg-gray-50:hover,
+html.dark main .hover\:bg-slate-50:hover,
+html.dark main .hover\:bg-gray-100:hover {
+  background-color: #1e293b;
+}
+
+html.dark main .text-gray-800,
+html.dark main .text-gray-900,
+html.dark main .text-slate-800,
+html.dark main .text-slate-900 {
+  color: #f1f5f9;
+}
+
+html.dark main .text-gray-600,
+html.dark main .text-gray-700,
+html.dark main .text-slate-600,
+html.dark main .text-slate-700 {
+  color: #cbd5e1;
+}
+
+html.dark main .text-gray-400,
+html.dark main .text-gray-500,
+html.dark main .text-slate-400,
+html.dark main .text-slate-500 {
+  color: #94a3b8;
+}
+
+html.dark main .text-primary {
+  color: #60a5fa;
+}
+
+html.dark main .hover\:text-primary-dark:hover {
+  color: #93c5fd;
+}
+
+html.dark main .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.14);
+}
+
+html.dark main .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+html.dark main .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+html.dark main .bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.14);
+}
+
+html.dark main .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.14);
+}
+
+html.dark main .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+html.dark main .text-blue-700 {
+  color: #93c5fd;
+}
+
+html.dark main .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+html.dark main .text-amber-700 {
+  color: #fcd34d;
+}
+
+html.dark main .data-table tbody tr:hover,
+html.dark main tbody tr:hover {
+  background-color: rgba(59, 130, 246, 0.08);
+}
+
+html.dark main input:not([type='checkbox']):not([type='radio']):not([type='range']),
+html.dark main textarea {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: rgba(71, 85, 105, 0.75);
+}
+
+html.dark main [style*="--color-bg"] {
+  border-color: rgba(51, 65, 85, 0.78) !important;
+}
+
+@media print {
+  header,
+  footer,
+  [role="region"][aria-label="Civic Info and Action Bar"],
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  main {
+    background: #ffffff !important;
+    color: #111827 !important;
   }
 }
