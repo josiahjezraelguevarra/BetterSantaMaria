@@ -59,6 +59,11 @@ const translations: Record<string, Record<string, string>> = {
     'contact-hours': 'Mon-Fri: 8:00 AM - 5:00 PM',
     'contact-response': "We'll respond within 24 hours",
     'contact-municipal-hall': 'Municipal Hall',
+    'map-section-title': 'Municipality & Barangay Map',
+    'map-section-subtitle': 'Explore all 24 official barangays, 3D civic buildings, and public facilities across Santa Maria, Bulacan.',
+    'map-explore-data': 'Explore Interactive Data Map',
+    'map-stats-title': 'Demographic Map',
+    'map-stats-subtitle': 'Compare population, density, urban/rural classification, and districts across all 24 barangays in 3D.',
 
     // Services Page
     'services-title': 'Municipal Services Directory',
@@ -527,6 +532,11 @@ const translations: Record<string, Record<string, string>> = {
     'contact-hours': 'Lunes-Biyernes: 8:00 AM - 5:00 PM',
     'contact-response': 'Sasagutin namin sa loob ng 24 na oras',
     'contact-municipal-hall': 'Munisipyo',
+    'map-section-title': 'Mapa ng Bayan at mga Barangay',
+    'map-section-subtitle': 'Tuklasin ang lahat ng 24 na opisyal na barangay, mga 3D na gusali, at pampublikong pasilidad sa Santa Maria, Bulacan.',
+    'map-explore-data': 'Tuklasin ang Interaktibong Mapa ng Datos',
+    'map-stats-title': 'Mapa ng Demograpiya',
+    'map-stats-subtitle': 'Ihambing ang populasyon, densidad, klasipikasyong urban/rural, at mga distrito sa 24 na barangay sa 3D.',
 
     // Services Page
     'services-title': 'Direktoryo ng Serbisyong Munisipal',

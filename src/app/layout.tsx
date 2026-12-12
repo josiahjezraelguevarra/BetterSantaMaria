@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import '@/app/globals.css';
 import ActionBar from '@/components/layout/ActionBar';
 import Header from '@/components/layout/Header';
@@ -97,10 +96,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <PWAManager />
         </LanguageProvider>
-        <Script
-          src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
-          strategy="lazyOnload"
-        />
       </body>
     </html>
   );

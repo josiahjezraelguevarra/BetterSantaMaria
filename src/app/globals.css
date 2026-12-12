@@ -12,6 +12,22 @@
     @apply font-bold text-site-text;
     line-height: 1.2;
   }
+
+  select {
+    @apply appearance-none bg-white border border-gray-200 rounded-xl px-3.5 py-2 pr-9 text-sm font-semibold text-site-text shadow-sm transition-all cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 0.95rem 0.95rem;
+  }
+
+  select:hover {
+    @apply border-primary/40 bg-slate-50/70;
+  }
+
+  select:focus {
+    @apply outline-none border-primary ring-2 ring-primary/20;
+  }
 }
 
 @layer components {
@@ -644,4 +660,75 @@
 
 .hotline-items-track:hover {
   animation-play-state: paused;
+}
+
+/* Interactive 3D Map & Civic Landmark Pins */
+.maplibregl-canvas:focus-visible {
+  outline: 2px solid #0032a0;
+  outline-offset: -2px;
+}
+
+.maplibregl-ctrl-attrib {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(6px);
+  border-radius: 8px 0 0 0 !important;
+}
+
+.sm-landmark-pin {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sm-landmark-pin:hover,
+.sm-landmark-pin:focus-visible {
+  transform: scale(1.16);
+  box-shadow: 0 6px 16px rgba(0, 50, 160, 0.42);
+  outline: 2px solid #f77f00;
+  outline-offset: 2px;
+}
+
+.sm-landmark-pin--hall {
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+}
+
+.sm-landmark-pin--hall::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid rgba(0, 50, 160, 0.45);
+  animation: sm-pin-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sm-pin-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-landmark-pin--hall::after {
+    animation: none;
+  }
 }

@@ -44,10 +44,8 @@ export default function Header() {
   }, [unlockBodyScroll]);
 
   const toggleDropdown = useCallback((index: number, e: React.MouseEvent) => {
-    if (isMobileNav()) {
-      e.preventDefault();
-      setOpenDropdown((prev) => (prev === index ? null : index));
-    }
+    e.preventDefault();
+    setOpenDropdown((prev) => (prev === index ? null : index));
   }, []);
 
   // Close menu on route change
@@ -71,31 +69,38 @@ export default function Header() {
       if (
         navRef.current &&
         !navRef.current.contains(target) &&
-        toggleRef.current &&
-        !toggleRef.current.contains(target)
+        (!toggleRef.current || !toggleRef.current.contains(target))
       ) {
-        closeMenu();
+        if (mobileMenuOpen) {
+          closeMenu();
+        } else {
+          setOpenDropdown(null);
+        }
       }
     }
 
-    if (mobileMenuOpen) {
+    if (mobileMenuOpen || openDropdown !== null) {
       document.addEventListener('click', handleClickOutside);
       return () => document.removeEventListener('click', handleClickOutside);
     }
-  }, [mobileMenuOpen, closeMenu]);
+  }, [mobileMenuOpen, openDropdown, closeMenu]);
 
   // Escape key to close
   useEffect(() => {
     function handleEscape(e: KeyboardEvent) {
-      if (e.key === 'Escape' && mobileMenuOpen) {
-        closeMenu();
-        toggleRef.current?.focus();
+      if (e.key === 'Escape') {
+        if (openDropdown !== null) {
+          setOpenDropdown(null);
+        } else if (mobileMenuOpen) {
+          closeMenu();
+          toggleRef.current?.focus();
+        }
       }
     }
 
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
-  }, [mobileMenuOpen, closeMenu]);
+  }, [mobileMenuOpen, openDropdown, closeMenu]);
 
   // Close mobile menu on resize to desktop (debounced)
   useEffect(() => {
@@ -169,63 +174,49 @@ export default function Header() {
                 onClick={(e) => toggleDropdown(0, e)}
               >
                 <span>{t('nav-services')}</span>
-                <i className={`bi bi-chevron-down text-xs transition-transform ${openDropdown === 0 ? 'rotate-180' : ''}`} />
+                <i
+                  className={`bi bi-chevron-down text-xs transition-transform duration-150 lg:group-hover:rotate-180 ${
+                    openDropdown === 0 ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
               <ul
                 className={`${
                   openDropdown === 0 ? 'block' : 'hidden lg:group-hover:block'
-                } lg:absolute lg:top-full lg:right-0 bg-white lg:shadow-lg lg:border lg:border-gray-100 rounded-lg py-2 min-w-[240px] z-50 pl-4 lg:pl-0 mt-1 lg:mt-0`}
+                } lg:absolute lg:top-full lg:right-0 bg-white/[0.98] lg:backdrop-blur-md lg:shadow-xl lg:border lg:border-gray-200/80 rounded-2xl p-2 min-w-[260px] z-50 mt-1 lg:mt-1 space-y-0.5 before:hidden lg:before:block before:content-[''] before:absolute before:-top-2 before:inset-x-0 before:h-2`}
               >
-                <li>
-                  <Link href="/services/certificates" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-certificates')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/business" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-business')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/tax-payments" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-tax-payments')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/social-services" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-social-services')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/health" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-health')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/agriculture" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-agriculture')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/infrastructure" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-infrastructure')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/education" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-education')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/public-safety" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-public-safety')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/environment" className="block px-4 py-2 text-sm text-site-text hover:bg-primary/5 hover:text-primary transition-colors">
-                    {t('dropdown-environment')}
-                  </Link>
-                </li>
+                {[
+                  { href: '/services/certificates', key: 'dropdown-certificates', icon: 'bi-file-earmark-text' },
+                  { href: '/services/business', key: 'dropdown-business', icon: 'bi-shop' },
+                  { href: '/services/tax-payments', key: 'dropdown-tax-payments', icon: 'bi-cash-coin' },
+                  { href: '/services/social-services', key: 'dropdown-social-services', icon: 'bi-people' },
+                  { href: '/services/health', key: 'dropdown-health', icon: 'bi-heart-pulse' },
+                  { href: '/services/agriculture', key: 'dropdown-agriculture', icon: 'bi-tree' },
+                  { href: '/services/infrastructure', key: 'dropdown-infrastructure', icon: 'bi-building-gear' },
+                  { href: '/services/education', key: 'dropdown-education', icon: 'bi-mortarboard' },
+                  { href: '/services/public-safety', key: 'dropdown-public-safety', icon: 'bi-shield-check' },
+                  { href: '/services/environment', key: 'dropdown-environment', icon: 'bi-globe-asia-australia' },
+                ].map((item) => {
+                  const isActive = pathname === item.href;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpenDropdown(null)}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm transition-colors ${
+                          isActive
+                            ? 'bg-primary/10 text-primary font-semibold'
+                            : 'text-site-text hover:bg-primary/5 hover:text-primary font-medium'
+                        }`}
+                      >
+                        <span className="w-7 h-7 rounded-lg bg-slate-100 text-primary flex items-center justify-center text-xs shrink-0">
+                          <i className={`bi ${item.icon}`} />
+                        </span>
+                        <span>{t(item.key)}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </li>
 
